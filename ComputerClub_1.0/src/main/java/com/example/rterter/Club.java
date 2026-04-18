@@ -8,84 +8,23 @@ import java.util.List;
 @Entity
 public class Club {
     @Id
-    @GeneratedValue
-    int id;
-    String name;
-    String address;
-    int totalComputers;
-    int totalVipComputers;
-    double costForVipComputers;
-    double costForComputerUse;
-    @OneToMany(cascade = CascadeType.ALL)
-    List<Computer> computers = new ArrayList<>();
-    @OneToMany(cascade = CascadeType.ALL)
-    List<VipComputer> VipComputers = new ArrayList<>();
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
+    private String name;
+    private String address;
+    private String password;
+    private int totalComputers;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinTable(name = "club_computers", joinColumns = @JoinColumn(name = "club_id"), inverseJoinColumns = @JoinColumn(name = "computer_id"))
+    private List<AbstractComputer> computers = new ArrayList<>();
 
-    public Club() {}
+    public Club() {
+    }
 
-    public Club(String name, String address, int totalComputers, double costForComputerUse, int totalVipComputers, double costForVipComputers) {
+    public Club(String name, String address, String password) {
         this.name = name;
         this.address = address;
-        this.totalComputers = totalComputers;
-        this.costForComputerUse = costForComputerUse;
-        this.costForVipComputers = costForVipComputers;
-        this.totalVipComputers = totalVipComputers;
-    }
-
-    public List<VipComputer> getVipComputers() {
-        return VipComputers;
-    }
-
-    public void setVipComputers(List<VipComputer> vipComputers) {
-        VipComputers = vipComputers;
-    }
-
-    public int getTotalVipComputers() {
-        return totalVipComputers;
-    }
-
-    public double getCostForVipComputers() {
-        return costForVipComputers;
-    }
-
-    public List<Computer> getComputers() {
-        return computers;
-    }
-
-    public void setComputers(List<Computer> computers) {
-        this.computers = computers;
-    }
-
-    public void setCostForVipComputers(double costForVipComputers) {
-        this.costForVipComputers = costForVipComputers;
-    }
-
-    public void setTotalVipComputers(int totalVipComputers) {
-        this.totalVipComputers = totalVipComputers;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public double getCostForComputerUse() {
-        return costForComputerUse;
-    }
-
-    public void setCostForComputerUse(double costForComputerUse) {
-        this.costForComputerUse = costForComputerUse;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public void setTotalComputers(int totalComputers) {
-        this.totalComputers = totalComputers;
+        this.password = password;
     }
 
     public int getId() {
@@ -100,7 +39,41 @@ public class Club {
         return address;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     public int getTotalComputers() {
         return totalComputers;
     }
+
+    public List<AbstractComputer> getComputers() {
+        return computers;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setTotalComputers(int totalComputers) {
+        this.totalComputers = totalComputers;
+    }
+
+
+    public void setComputers(List<AbstractComputer> computers) {
+        this.computers = computers;
+    }
 }
+

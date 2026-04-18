@@ -34,13 +34,8 @@ public class PlayerController {
     }
 
     @PostMapping("/playComp/")
-    public void play(@RequestParam int clubId, @RequestParam int id, @RequestParam int minutes) {
-        playerService.PlayComp(clubId, id, minutes);
-    }
-
-    @PostMapping("/playVipComp/")
-    public void playVip(@RequestParam int clubId, @RequestParam int id, @RequestParam int minutes) {
-        playerService.PlayVipComp(clubId, id, minutes);
+    public void play(@RequestParam int id, @RequestParam int minutes, @RequestParam int compId) {
+        playerService.PlayComp(id, minutes, compId);
     }
 
     @PostMapping("/deposit/")

@@ -9,13 +9,14 @@ import jakarta.persistence.Id;
 public class Player {
     @Id
     @GeneratedValue
-    int id;
-    String nickname;
-    String email;
-    double balance;
-    int level;
-    boolean isPremium;
-    int Plays;
+    private int id;
+    private String nickname;
+    private String email;
+    private double balance;
+    private int level;
+    private boolean isPremium;
+    private int Plays;
+    private int PlaysMore60Min;
 
     public Player() {}
 
@@ -27,6 +28,13 @@ public class Player {
         this.isPremium = false;
     }
 
+    public void setPlaysMore60Min(int playsMore30Min) {
+        PlaysMore60Min = playsMore30Min;
+    }
+
+    public int getPlaysMore60Min() {
+        return PlaysMore60Min;
+    }
 
     public void setPremium(boolean premium) {
         isPremium = premium;
